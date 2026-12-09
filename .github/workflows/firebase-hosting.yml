@@ -1,0 +1,38 @@
+# Builds the site and publishes it to Firebase Hosting (https://rhnl-video-editor.web.app)
+# on every push to main. Needs the FIREBASE_SERVICE_ACCOUNT repository secret; without it,
+# the site is still built (to catch errors) but not published.
+name: Deploy to Firebase Hosting
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      HAS_KEY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build
+
+      - name: Publish to the live site
+        if: env.HAS_KEY == 'true'
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: rhnl-video-editor
+          channelId: live
+
+      - name: Deploy key missing
+        if: env.HAS_KEY != 'true'
+        run: echo "::warning::Add the FIREBASE_SERVICE_ACCOUNT secret in the repo settings to publish the site."

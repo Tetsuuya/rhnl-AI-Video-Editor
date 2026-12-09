@@ -13,15 +13,16 @@ npm run deploy     # build + firebase deploy --only hosting
 
 ## Deploying to Firebase Hosting
 
-The site is a static export (`output: "export"`), so it runs on the free Hosting plan.
+The site is a static export (`output: "export"`), so it runs on the free Spark plan.
 
-1. Install the CLI once: `npm install -g firebase-tools`, then `firebase login`.
-2. Create a project at https://console.firebase.google.com (Analytics not needed).
-3. Put its project ID in `.firebaserc` (replace `your-firebase-project-id`).
-4. `npm run deploy`. The site goes live at `https://<project-id>.web.app`.
+Every push to `main` is built and published by GitHub Actions (`.github/workflows/firebase-hosting.yml`) to
+**https://rhnl-video-editor.web.app**. It needs one repository secret, `FIREBASE_SERVICE_ACCOUNT`: the JSON key of a
+Google Cloud service account with the **Firebase Hosting Admin** and **API Keys Viewer** roles.
 
-Link previews use `https://<project-id>.web.app` automatically. For a custom domain, set `NEXT_PUBLIC_SITE_URL`
-before building.
+Optional, from your own machine instead: `npm install -g firebase-tools`, `firebase login`, then `npm run deploy`.
+
+Link previews use the project ID in `.firebaserc` (`https://<id>.web.app`). For a custom domain, set
+`NEXT_PUBLIC_SITE_URL` before building.
 
 ## Editing content
 
