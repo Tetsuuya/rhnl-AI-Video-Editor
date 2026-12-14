@@ -18,14 +18,15 @@ export const socials = [
 
 // Hero numbers
 export const stats = [
-  { value: "12", label: "finished videos" },
-  { value: "5", label: "visual styles" },
+  { value: "16", label: "finished videos" },
+  { value: "8+", label: "visual styles" },
   { value: "140", label: "shots in one series" },
 ];
 
 // icon: file name in /public/tools (omit for a letter badge)
 export const tools = [
   { name: "Remotion" },
+  { name: "Three.js" },
   { name: "After Effects" },
   { name: "Blender" },
   { name: "ElevenLabs" },

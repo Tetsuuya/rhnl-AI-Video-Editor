@@ -18,7 +18,7 @@ FF = imageio_ffmpeg.get_ffmpeg_exe()
 SRC = Path(r"C:/Users/Ryzen/Documents/Video-Maker/projects")
 OUT = Path(__file__).resolve().parent.parent / "public" / "videos"
 
-# slug: (source file, poster time in seconds, landscape?)
+# slug: (source file, poster time in seconds OR relative poster image path, landscape?)
 VIDEOS = {
     "alexander-part-1": ("alexander-1/out/alexander-part-1.mp4", 90.7, False),
     "alexander-part-2": ("alexander-2/out/alexander-part-2.mp4", 5.4, False),
@@ -29,9 +29,13 @@ VIDEOS = {
     "leper-king": ("leper-king/out/leper-king.mp4", 88.6, False),
     "alice": ("Alice/out/alice-youtube.mp4", 2.0, False),
     "vital-signs": ("Vital-Sign/out/vital-signs.mp4", 1.6, False),
-    "google-antigravity": ("google-antigravity/out/google-antigravity.mp4", 15.4, False),
-    "phone-80-percent": ("phone-80-percent/out/phone-80-percent.mp4", 1.4, False),
     "handover-process": ("handover-process/out/handover-process-v2.mp4", 138.7, True),
+    "napoleon-part-1": ("napoleon-1/out/napoleon-part-1.mp4", 5.0, False),
+    "napoleon-part-2": ("napoleon-2/out/napoleon-part-2.mp4", 25.0, False),
+    "santa": ("santa/out/santa.mp4", "santa/out/santa-thumb.jpg", False),
+    "pretend-poor": ("pretend-poor/out/pretend-poor.mp4", 3.0, False),
+    "style-reel": ("style-picker/out/style-reel.mp4", 2.0, False),
+    "rhenel-intro": ("rhenel-intro/out/rhenel-intro.mp4", 14.0, True),
 }
 
 # showreel cuts: (slug, start, length)
@@ -39,10 +43,10 @@ REEL = [
     ("jesus-part-1", 4.6, 2.2),
     ("leper-king", 0.8, 2.4),
     ("the-odyssey", 15.8, 2.2),
-    ("phone-80-percent", 0.6, 2.2),
+    ("santa", 1.0, 2.2),
     ("alice", 43.2, 2.4),
     ("alexander-part-1", 89.9, 2.2),
-    ("google-antigravity", 14.6, 2.2),
+    ("napoleon-part-1", 4.5, 2.2),
     ("project-hail-mary", 85.4, 2.2),
     ("vital-signs", 0.8, 2.4),
     ("jesus-part-2", 19.5, 2.2),
@@ -61,7 +65,10 @@ def main():
         scale = "scale=1280:-2" if wide else "scale=720:-2"
         mp4, jpg = OUT / f"{slug}.mp4", OUT / f"{slug}.jpg"
         if force or not jpg.exists():
-            run(["-ss", str(poster_t), "-i", str(src), "-frames:v", "1", "-vf", scale, "-q:v", "4", str(jpg)])
+            if isinstance(poster_t, str):
+                run(["-i", str(SRC / poster_t), "-vf", scale, "-q:v", "4", str(jpg)])
+            else:
+                run(["-ss", str(poster_t), "-i", str(src), "-frames:v", "1", "-vf", scale, "-q:v", "4", str(jpg)])
         if force or not mp4.exists():
             print("encoding", slug, flush=True)
             run(["-i", str(src), "-vf", scale, "-r", "30", "-c:v", "libx264", "-preset", "slow", "-crf", "25",

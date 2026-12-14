@@ -41,3 +41,7 @@ next-env.d.ts
 # firebase
 .firebase/
 firebase-debug.log*
+
+# Google Cloud / Firebase service account keys: never commit
+rhnl-video-editor-*.json
+*service-account*.json
